@@ -1,9 +1,12 @@
 const express = require('express')
+const dotenv = require('dotenv')
 const { MongoClient, ServerApiVersion } = require('mongodb');
-const uri = "mongodb+srv://MediQueue:4AM7vBsZ1UaudHAU@cluster0.dtvw9m4.mongodb.net/?appName=Cluster0";
+dotenv.config();
+
+const uri = process.env.MONGODB_URI;
 
 const app = express()
-const port = 5000
+const port = process.env.PORT;
 
 const client = new MongoClient(uri, {
   serverApi: {
