@@ -27,9 +27,13 @@ async function run() {
     const db =  client.db("mediqueue");
     const tutorCollection = db.collection("tutors");
 
+    app.get("/tutors", async(req, res) => {
+      const result = await tutorCollection.find().toArray();
+      res.json(result);
+    })
+
     app.post("/tutors", async(req, res) => {
       const tutorData = req.body;
-      console.log("tutorData", tutorData);
       const result = await tutorCollection.insertOne(tutorData);
       res.json(result);
     }) 
