@@ -51,6 +51,11 @@ async function run() {
       res.json(result);
     })
 
+    app.get("/booking", async(req, res) => {
+      const result = await bookingCollection.find().toArray();
+      res.json(result);
+    })
+
     app.post("/booking", async(req, res) => {
       const bookingData = req.body;
       const result = await bookingCollection.insertOne(bookingData);
